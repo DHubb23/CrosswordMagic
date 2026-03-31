@@ -152,11 +152,14 @@ public class WordDAO {
 
                 HashMap<String, String> params = new HashMap<>();
 
-                /*
-
-                INSERT YOUR CODE HERE
-
-                */
+                /*INSERT YOUR CODE HERE*/
+                params.put("puzzleid", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_puzzleid"))));
+                params.put("row", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_row"))));
+                params.put("column", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_column"))));
+                params.put("box", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_box"))));
+                params.put("direction", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_direction"))));
+                params.put("word", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_word"))));
+                params.put("clue", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_clue"))));
 
                 word = new Word(params);
 

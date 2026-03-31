@@ -130,11 +130,14 @@ public class DAOFactory extends SQLiteOpenHelper {
 
                         params = new HashMap<>();
 
-                        /*
-
-                        INSERT YOUR CODE HERE
-
-                        */
+                        /*INSERT YOUR CODE HERE */
+                        params.put("row", fields[0]);
+                        params.put("column", fields[1]);
+                        params.put("box", fields[2]);
+                        params.put("direction", fields[3]);
+                        params.put("word", fields[4]);
+                        params.put("clue", fields[5]);
+                        params.put("puzzleid", String.valueOf(puzzleid));
 
                         Word newWord = new Word(params);
 

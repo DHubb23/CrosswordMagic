@@ -98,11 +98,11 @@ public class PuzzleDAO {
 
             /* get data for new puzzle */
 
-            /*
-
-            INSERT YOUR CODE HERE
-
-            */
+            /*INSERT YOUR CODE HERE*/
+            params.put("name", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_name"))));
+            params.put("description", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_description"))));
+            params.put("height", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_height"))));
+            params.put("width", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_width"))));
 
             if ( !params.isEmpty() )
                 puzzle = new Puzzle(params);
