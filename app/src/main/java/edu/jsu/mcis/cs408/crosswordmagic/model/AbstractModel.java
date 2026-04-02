@@ -22,5 +22,8 @@ public abstract class AbstractModel {
     protected void firePropertyChange(String propertyName, Object oldValue, Object newValue) {
         propertyChangeSupport.firePropertyChange(propertyName, oldValue, newValue);
     }
+    public void setModelProperty(String propertyName, Object newValue) {
+        // Leave this empty
+    }
 
 }

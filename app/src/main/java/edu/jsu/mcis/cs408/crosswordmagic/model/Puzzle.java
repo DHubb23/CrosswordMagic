@@ -110,9 +110,7 @@ public class Puzzle {
         }
 
         /* add word to guessed list (for development only!) */
-
-        addWordToGuessed(key); // remove this later!
-
+        //addWordToGuessed(key); //Remove Later!
     }
 
     public WordDirection checkGuess(Integer num, String guess) {
@@ -130,14 +128,14 @@ public class Puzzle {
         /* compare guess to both words; if a match is found, add word to guessed list */
 
         if (across != null) {
-            if (across.getWord().equals(guess) && !(guessed.contains(acrossKey))) {
+            if (across.getWord().equalsIgnoreCase(guess) && !(guessed.contains(acrossKey))) {
                 result = WordDirection.ACROSS;
-                addWordToGuessed(downKey);
+                addWordToGuessed(acrossKey);
             }
         }
 
         if (down != null) {
-            if (down.getWord().equals(guess) && !(guessed.contains(downKey))) {
+            if (down.getWord().equalsIgnoreCase(guess) && !(guessed.contains(downKey))) {
                 result = WordDirection.DOWN;
                 addWordToGuessed(downKey);
             }
@@ -171,6 +169,7 @@ public class Puzzle {
     public void addWordToGuessed(String key) {
 
         Word w = words.get(key);
+        if (w == null) return;
 
         guessed.add(key);
 

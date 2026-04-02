@@ -61,28 +61,20 @@ public abstract class AbstractController implements PropertyChangeListener {
 
         for (AbstractModel model : models) {
 
-            try {
-
-                Method method = model.getClass().getMethod("set" + propertyName, newValue.getClass());
-                method.invoke(model, newValue);
-
-            }
-
-            catch (Exception e) {
-                e.printStackTrace();
-            }
+            model.setModelProperty(propertyName, newValue);
 
         }
 
     }
 
-    protected void getModelProperty(String methodName) {
+    protected void getModelProperty(String propertyName) {
 
         for (AbstractModel model : models) {
 
             try {
 
-                Method method = model.getClass().getMethod("get" + methodName);
+                String methodName = "get" + toMethodName(propertyName);
+                Method method = model.getClass().getMethod(methodName);
                 method.invoke(model);
 
             }
@@ -93,6 +85,18 @@ public abstract class AbstractController implements PropertyChangeListener {
 
         }
 
+    }
+    private String toMethodName(String property) {
+
+        StringBuilder result = new StringBuilder();
+        String[] parts = property.toLowerCase().split("_");
+
+        for (String part : parts) {
+            result.append(Character.toUpperCase(part.charAt(0)))
+                    .append(part.substring(1));
+        }
+
+        return result.toString();
     }
 
 }

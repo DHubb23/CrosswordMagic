@@ -1,4 +1,10 @@
 <resources>
     <string name="app_name">Crossword Magic</string>
     <string name="placeholder_text">"Number of Words in Default Puzzle: "</string>
+    <string name="clue_header_across">ACROSS</string>
+    <string name="clue_header_down">DOWN</string>
+
+    <string name="guess_title">Enter Guess for Box</string>
+    <string name="correct_guess">Congratulations! Correct!</string>
+    <string name="incorrect_guess">Incorrect! Try Again!</string>
 </resources>
