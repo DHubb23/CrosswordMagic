@@ -88,13 +88,18 @@ public class Puzzle {
 
         for (int i = 0; i < length; ++i) {
 
-            letters[row][column] = BLANK_CHAR;
+            // THE FIX: Check boundaries before accessing the array
+            if (row < height && column < width) {
+                letters[row][column] = BLANK_CHAR;
+            } else {
+                android.util.Log.e("PUZZLE_DEBUG", "Word " + word.getWord() + " is out of bounds!");
+                break; // Stop the loop if we hit the edge
+            }
 
             if (word.isAcross())
                 column++;
             else if (word.isDown())
                 row++;
-
         }
 
         /* append clue (across or down) to corresponding StringBuilder */

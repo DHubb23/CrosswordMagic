@@ -87,38 +87,21 @@ public class WordDAO {
         Cursor cursor = db.rawQuery(query, new String[]{ String.valueOf(puzzleid) });
 
         if (cursor.moveToFirst()) {
-
-            cursor.moveToFirst();
-
-            do {
-
-                HashMap<String, String> params = new HashMap<>();
-
-                /* get data for the next word in the puzzle */
-
-                query = daoFactory.getProperty("sql_get_words");
-                cursor = db.rawQuery(query, new String[]{ String.valueOf(puzzleid) });
-
-                if (cursor.moveToFirst()) {
+                    // Find the index of the ID column (usually the first column, index 0)
+                    int idColumnIndex = cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_id"));
 
                     do {
-
-                        int wordid = cursor.getInt(0);
-                        result.add(find(db, wordid));
-
-                    }
-                    while ( cursor.moveToNext() );
-
-                    cursor.close();
-
+                        // 2. Get the ID and use your existing find() method to build the Word object
+                        int wordid = cursor.getInt(idColumnIndex);
+                        Word w = find(db, wordid);
+                        if (w != null) {
+                            result.add(w);
+                        }
+                    } while (cursor.moveToNext());
                 }
 
-            }
-            while ( cursor.moveToNext() );
+                cursor.close();
 
-            cursor.close();
-
-        }
 
         return result;
 
@@ -138,38 +121,26 @@ public class WordDAO {
     }
 
     public Word find(SQLiteDatabase db, int id) {
-
-        /* use this method if there IS already a SQLiteDatabase open */
-
         Word word = null;
 
         String query = daoFactory.getProperty("sql_get_word");
         Cursor cursor = db.rawQuery(query, new String[]{ String.valueOf(id) });
 
         if (cursor.moveToFirst()) {
+            HashMap<String, String> params = new HashMap<>();
 
-            do {
+            /* Pull data using the property keys your Word constructor expects */
+            params.put("puzzleid", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_puzzleid"))));
+            params.put("row", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_row"))));
+            params.put("column", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_column"))));
+            params.put("box", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_box"))));
+            params.put("direction", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_direction"))));
+            params.put("word", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_word"))));
+            params.put("clue", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_clue"))));
 
-                HashMap<String, String> params = new HashMap<>();
-
-                /*INSERT YOUR CODE HERE*/
-                params.put("puzzleid", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_puzzleid"))));
-                params.put("row", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_row"))));
-                params.put("column", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_column"))));
-                params.put("box", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_box"))));
-                params.put("direction", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_direction"))));
-                params.put("word", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_word"))));
-                params.put("clue", cursor.getString(cursor.getColumnIndexOrThrow(daoFactory.getProperty("sql_field_clue"))));
-
-                word = new Word(params);
-
-            }
-            while (cursor.moveToNext());
-
-            cursor.close();
-
+            word = new Word(params);
         }
-
+        cursor.close();
         return word;
 
     }
